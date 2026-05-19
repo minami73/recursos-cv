@@ -270,7 +270,17 @@ function buildMonthGrid(year, month, containerId) {
           const chip = document.createElement('span');
           chip.className = ex.cte ? 'cte-chip' : 'exam-chip';
           chip.style.background = ex.cte ? '#f57f17' : info.color;
-          chip.textContent = ex.cte ? `${info.short} CTE` : `${info.short} ${ex.materia}`;
+
+          const full = document.createElement('span');
+          full.className = 'chip-full';
+          full.textContent = ex.cte ? `${info.short} CTE` : `${info.short} ${ex.materia}`;
+
+          const short = document.createElement('span');
+          short.className = 'chip-short';
+          short.textContent = info.short;
+
+          chip.appendChild(full);
+          chip.appendChild(short);
           cell.appendChild(chip);
         });
       });
