@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario de Exámenes — 3er Trimestre 2026</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">&#127979;</div>
+      <div class="header-text">
+        <h1>Calendario de Ex&aacute;menes</h1>
+        <p>Tercer Trimestre de Evaluaci&oacute;n &mdash; Mayo &amp; Junio 2026</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Filters -->
+    <div class="filters-card">
+      <span class="filter-label">Grupo:</span>
+      <div class="filter-btns">
+        <button class="filter-btn active" data-group="all">Todos</button>
+        <button class="filter-btn" data-group="1roA">1&deg; A</button>
+        <button class="filter-btn" data-group="1roB">1&deg; B</button>
+        <button class="filter-btn" data-group="2doA">2&deg; A</button>
+        <button class="filter-btn" data-group="2doB">2&deg; B</button>
+        <button class="filter-btn" data-group="3roA">3&deg; A</button>
+        <button class="filter-btn" data-group="3roB">3&deg; B</button>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#b71c1c"></span>1&deg; A</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#e53935"></span>1&deg; B</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#0d47a1"></span>2&deg; A</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#1976d2"></span>2&deg; B</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#880e4f"></span>3&deg; A</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#283593"></span>3&deg; B</span>
+      </div>
+    </div>
+
+    <!-- Calendars -->
+    <div class="calendars-wrap">
+
+      <div class="calendar-card">
+        <div class="month-header">
+          <span>&#128197;</span> Mayo 2026
+        </div>
+        <div class="cal-grid" id="may-grid"></div>
+      </div>
+
+      <div class="calendar-card">
+        <div class="month-header">
+          <span>&#128197;</span> Junio 2026
+        </div>
+        <div class="cal-grid" id="jun-grid"></div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="overlay" id="detail-overlay">
+    <div class="detail-panel">
+      <button class="close-btn" id="close-btn">&times;</button>
+      <h3 id="detail-date"></h3>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Tercer Trimestre 2026</strong> &mdash; Personal Docente &mdash; Haz clic en un d&iacute;a resaltado para ver el detalle
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
