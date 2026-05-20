@@ -216,7 +216,7 @@ const EXAMENES = {
 let activeGroups = new Set(Object.keys(GRUPOS));
 
 // ---- Calendar builder ----
-function buildMonthGrid(year, month, containerId) {
+function buildMonthGrid(year, month, containerId, startDay = 1, endDay = null) {
   const container = document.getElementById(containerId);
   container.innerHTML = '';
 
@@ -228,9 +228,9 @@ function buildMonthGrid(year, month, containerId) {
     container.appendChild(h);
   });
 
-  const firstDay = new Date(year, month, 1);
-  const totalDays = new Date(year, month + 1, 0).getDate();
-  const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+  if (!endDay) endDay = new Date(year, month + 1, 0).getDate();
+
+  const startOffset = (new Date(year, month, startDay).getDay() + 6) % 7; // Monday = 0
 
   for (let i = 0; i < startOffset; i++) {
     const empty = document.createElement('div');
@@ -241,7 +241,7 @@ function buildMonthGrid(year, month, containerId) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-  for (let day = 1; day <= totalDays; day++) {
+  for (let day = startDay; day <= endDay; day++) {
     const dateObj = new Date(year, month, day);
     const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     const dow = dateObj.getDay(); // 0=Sun,6=Sat
@@ -365,8 +365,8 @@ function setupFilters() {
 }
 
 function rebuildCalendars() {
-  buildMonthGrid(2026, 4, 'may-grid');  // month 4 = May
-  buildMonthGrid(2026, 5, 'jun-grid');  // month 5 = June
+  buildMonthGrid(2026, 4, 'may-grid', 18);     // Mayo 18-31
+  buildMonthGrid(2026, 5, 'jun-grid', 1, 7);  // Junio 1-7
 }
 
 // ---- Init ----
